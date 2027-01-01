@@ -118,8 +118,8 @@ case "$VARIANT" in
   noksu)       VAR_LABEL="NoKSU" ;;
   cos)         VAR_LABEL="ColorOS-BakaSU-SUSFS"; COS_AOD_FLAG="-DK73_COS_AOD=1" ;;
   cos-noksu)   VAR_LABEL="ColorOS-NoKSU"; COS_AOD_FLAG="-DK73_COS_AOD=1" ;;
-  ksunext)     VAR_LABEL="KernelSUNext" ;;
-  cos-ksunext) VAR_LABEL="ColorOS-KernelSUNext"; COS_AOD_FLAG="-DK73_COS_AOD=1" ;;
+  ksunext)     VAR_LABEL="KernelSUNext-SUSFS" ;;
+  cos-ksunext) VAR_LABEL="ColorOS-KernelSUNext-SUSFS"; COS_AOD_FLAG="-DK73_COS_AOD=1" ;;
   *)
     echo "ERROR: Invalid VARIANT=$VARIANT (expected bakasu|noksu|cos|cos-noksu|ksunext|cos-ksunext)" >&2
     exit 1
