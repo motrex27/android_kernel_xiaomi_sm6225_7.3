@@ -249,22 +249,42 @@ case "$VARIANT" in
   ksunext)
     "$COMMON/scripts/config" --file "$OUT/.config" \
       --enable KSU \
-      --disable KSU_SUSFS \
+      --enable KSU_SUSFS \
+      --enable KSU_SUSFS_SUS_PATH \
+      --enable KSU_SUSFS_SUS_MOUNT \
+      --enable KSU_SUSFS_SUS_KSTAT \
+      --enable KSU_SUSFS_SPOOF_UNAME \
+      --enable KSU_SUSFS_ENABLE_LOG \
+      --enable KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+      --enable KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG \
+      --enable KSU_SUSFS_OPEN_REDIRECT \
+      --enable KSU_SUSFS_SUS_MAP \
+      --enable KSU_SUSFS_PRIORITY_UID_FILTER \
       --disable KSU_DEBUG \
       --disable KSU_DISABLE_MANAGER \
       --disable KSU_DISABLE_POLICY \
       --disable OPLUS_COS_COMPAT
-    VAR_LABEL="KernelSUNext"
+    VAR_LABEL="KernelSUNext-SUSFS"
     ;;
   cos-ksunext)
     "$COMMON/scripts/config" --file "$OUT/.config" \
       --enable KSU \
-      --disable KSU_SUSFS \
+      --enable KSU_SUSFS \
+      --enable KSU_SUSFS_SUS_PATH \
+      --enable KSU_SUSFS_SUS_MOUNT \
+      --enable KSU_SUSFS_SUS_KSTAT \
+      --enable KSU_SUSFS_SPOOF_UNAME \
+      --enable KSU_SUSFS_ENABLE_LOG \
+      --enable KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+      --enable KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG \
+      --enable KSU_SUSFS_OPEN_REDIRECT \
+      --enable KSU_SUSFS_SUS_MAP \
+      --enable KSU_SUSFS_PRIORITY_UID_FILTER \
       --disable KSU_DEBUG \
       --disable KSU_DISABLE_MANAGER \
       --disable KSU_DISABLE_POLICY \
       --enable OPLUS_COS_COMPAT
-    VAR_LABEL="ColorOS-KernelSUNext"
+    VAR_LABEL="ColorOS-KernelSUNext-SUSFS"
     ;;
   *)
     echo "ERROR: Invalid VARIANT=$VARIANT (expected bakasu|noksu|cos|cos-noksu|ksunext|cos-ksunext)" >&2
@@ -296,6 +316,12 @@ esac
 
 make -C "$COMMON" O="$OUT" ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION= olddefconfig
 grep -q "^CONFIG_NOMOUNT=y" "$OUT/.config" || { echo "ERROR: CONFIG_NOMOUNT=y missing after olddefconfig" >&2; exit 1; }
+case "$VARIANT" in
+  ksunext|cos-ksunext)
+    grep -q "^CONFIG_KSU_SUSFS=y" "$OUT/.config" || { echo "ERROR: CONFIG_KSU_SUSFS=y missing after olddefconfig (KSUN SUSFS)" >&2; exit 1; }
+    grep -q "^CONFIG_KSU_SUSFS_SUS_PATH=y" "$OUT/.config" || { echo "ERROR: CONFIG_KSU_SUSFS_SUS_PATH=y missing after olddefconfig (KSUN SUSFS)" >&2; exit 1; }
+    ;;
+esac
 case "$VARIANT" in
   ksunext|cos-ksunext)
     make -C "$COMMON" O="$OUT" ARCH=arm64 LLVM=1 LLVM_IAS=1 headers
